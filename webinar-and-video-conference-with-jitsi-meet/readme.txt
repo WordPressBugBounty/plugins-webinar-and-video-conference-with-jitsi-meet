@@ -4,7 +4,7 @@ Tags: meeting, video conference, webinar, conference, video chat
 Requires at least: 5.2
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.9.11
+Stable tag: 2.9.12
 License: GPL-2.0+
 License URL: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -269,6 +269,9 @@ Yes. Live streaming to platforms like YouTube is supported when using the approp
 11. Self Hosted
 
 == Changelog ==
+
+= 2.9.12 - 17 Dec 2026 =
+* **Fix:** The Jitsi Meet block now shows its styled placeholder in the block editor.
 
 = 2.9.11 - 13 Dec 2026 =
 * **Improvement:** Compatible with WordPress 7.2.

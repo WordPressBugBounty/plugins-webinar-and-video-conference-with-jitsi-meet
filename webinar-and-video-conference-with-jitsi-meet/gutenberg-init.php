@@ -100,7 +100,27 @@ if ( ! class_exists( 'Jitsi_Meet_WP_Gutenberg' ) ) {
 		public function __construct() {
 			add_action( 'enqueue_block_editor_assets', array( $this, 'jitsi_meet_wp_gutenberg_blocks' ) );
 			add_action( 'admin_enqueue_scripts', array( $this, 'jitsi_meet_wp_gutenberg_editor_assets' ) );
+			add_action( 'enqueue_block_assets', array( $this, 'jitsi_meet_wp_gutenberg_canvas_assets' ) );
 			add_action( 'wp_enqueue_scripts', array( $this, 'jitsi_meet_wp_gutenberg_front_assets' ) );
+		}
+
+		/**
+		 * Load the block editor styles inside the iframed editor canvas.
+		 *
+		 * Styles enqueued on admin_enqueue_scripts only reach the outer admin page.
+		 * The block canvas is an iframe and only receives styles enqueued on
+		 * enqueue_block_assets, so without this the Jitsi Meet block has no styles
+		 * in the editor.
+		 *
+		 * @since 2.9.12
+		 *
+		 * @access public
+		 */
+		public function jitsi_meet_wp_gutenberg_canvas_assets() {
+			if ( ! is_admin() ) {
+				return;
+			}
+			wp_enqueue_style( 'jitsi-meet-wp-editor-css', plugins_url( '/blocks/dist/blocks.editor.build.css', __FILE__ ), array(), filemtime( plugin_dir_path( __FILE__ ) . '/blocks/dist/blocks.editor.build.css' ) );
 		}
 
 		/**
